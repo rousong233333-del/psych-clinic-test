@@ -1,0 +1,261 @@
+/* 赛博精神科门诊病历单海报皮肤（零 backdrop-filter / 零外链图，确保 html2canvas 3x 导出锐利零错位） */
+
+.poster {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.poster-radar-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.poster-radar-img {
+  width: 100%;
+  max-width: 356px;
+  height: auto;
+  display: block;
+}
+
+.overflow-alert {
+  margin-top: 8px;
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.overflow-alert.oa-ps {
+  background: #ffe4e6;
+  color: #be123c;
+  border: 1px dashed #e11d48;
+}
+
+.ps-symptom-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ps-check-item {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 118, 110, 0.26);
+  color: #0f172a;
+}
+
+.poster-qr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.qr-text-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.qr-brand {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.qr-caption {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.qr-sub {
+  margin-top: 4px;
+  font-size: 10.5px;
+  opacity: 0.72;
+}
+
+.qr-img-frame {
+  width: 78px;
+  height: 78px;
+  padding: 4px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.poster-qr-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.poster-psych {
+  background: #f5fbf8;
+  color: #134e4a;
+  border: 2px solid #0f766e;
+}
+
+.ps-top-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-bottom: 3px double #0f766e;
+  background: #e6f4ef;
+}
+
+.ps-cross {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ps-hospital {
+  flex: 1;
+}
+
+.ps-hosp-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.ps-doc-type {
+  font-size: 16px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.06em;
+}
+
+.ps-dept-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border: 1.5px solid #e11d48;
+  color: #e11d48;
+  border-radius: 6px;
+}
+
+.ps-patient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  padding: 10px 15px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(15, 118, 110, 0.25);
+  background: #ffffff;
+}
+
+.ps-patient-grid span {
+  color: #64748b;
+}
+
+.ps-block {
+  padding: 10px 15px;
+  border-bottom: 1px dashed rgba(15, 118, 110, 0.28);
+}
+
+.ps-field-label {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #0f766e;
+  margin-bottom: 5px;
+}
+
+.ps-diagnosis-box {
+  position: relative;
+  padding: 12px 15px;
+  background: #fff1f2;
+  border-bottom: 1.5px solid rgba(225, 29, 72, 0.28);
+}
+
+.ps-disease-name {
+  font-size: 23px;
+  font-weight: 900;
+  color: #be123c;
+  padding-right: 88px;
+  line-height: 1.25;
+}
+
+.ps-red-stamp {
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  transform: rotate(-15deg);
+  border: 2.5px solid #e11d48;
+  color: #e11d48;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ps-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+.ps-rx-box {
+  margin: 12px 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px dashed #0f766e;
+}
+
+.ps-rx-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ps-rx-symbol {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  color: #0f766e;
+}
+
+.ps-rx-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.ps-rx-content {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #334155;
+}
+
+.ps-footer {
+  background: #e6f4ef;
+  border-top: 1px solid rgba(15, 118, 110, 0.25);
+  color: #134e4a;
+}

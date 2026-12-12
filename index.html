@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#091616" />
+  <title>当代人类精神状态 &amp; 内耗诊断书</title>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部极简导航条 -->
+    <header class="top-nav">
+      <button id="backCoverBtn" class="nav-pill hidden" type="button">← 首页</button>
+      <div class="nav-brand" id="navBrandTitle">当代人类精神状态 &amp; 内耗诊断书</div>
+      <div class="nav-spacer"></div>
+    </header>
+
+    <!-- 视图 1：专属开场封面页 -->
+    <section id="viewCover" class="view active">
+      <div class="cover-hero">
+        <div class="hero-kicker">CYBER PSYCH CLINIC</div>
+        <h1 id="coverTitle">当代人类精神状态 &amp; 内耗诊断书</h1>
+        <p id="coverSubtitle">21道赛博精神科问诊 · 测测你今天离原地发疯还差几格电</p>
+        <div class="cover-pills">
+          <span class="cover-pill" id="coverCountPill">21 道问诊题</span>
+          <span class="cover-pill">6 维破框雷达图</span>
+          <span class="cover-pill">3x 高清病历海报</span>
+        </div>
+      </div>
+
+      <div class="nickname-card">
+        <label for="coverNicknameInput" class="nick-label">
+          <span>就诊人昵称（可选，印在门诊病历单上）</span>
+          <span class="nick-hint">留空自动分配编号</span>
+        </label>
+        <input
+          id="coverNicknameInput"
+          type="text"
+          maxlength="18"
+          placeholder="如：深夜发呆选手 / 留空变身「热心患者 #9527」"
+        />
+      </div>
+
+      <button id="startQuizBtn" class="btn-primary-lg" type="button">
+        🩺 立即挂号开始问诊 →
+      </button>
+
+      <div class="cover-note">
+        纯前端本地计算，不上传任何隐私数据，完成后自动出具 6 维精神状态监测图与高清病历处方笺。
+      </div>
+    </section>
+
+    <!-- 视图 2：答题交互页 -->
+    <section id="viewQuiz" class="view">
+      <div class="quiz-head-card">
+        <div class="quiz-meta-row">
+          <span id="quizThemeBadge" class="theme-chip">赛博门诊</span>
+          <span id="quizProgressText" class="progress-num">1 / 21</span>
+        </div>
+        <h2 id="quizActiveTitle" class="quiz-active-title"></h2>
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="inline-nick-bar">
+        <span>就诊人：</span>
+        <input
+          id="quizNicknameInput"
+          type="text"
+          maxlength="18"
+          placeholder="输入昵称（留空随机匿名编号）"
+        />
+      </div>
+
+      <div class="question-card">
+        <div id="questionIndexLabel" class="q-index">Q1</div>
+        <h3 id="questionText" class="q-text"></h3>
+        <div id="optionsList" class="options-list"></div>
+      </div>
+
+      <div class="quiz-foot-actions">
+        <button id="prevQuestionBtn" class="btn-ghost" type="button">← 上一题</button>
+      </div>
+    </section>
+
+    <!-- 视图 3：结算海报与分享页 -->
+    <section id="viewResult" class="view">
+      <div class="result-top-bar">
+        <div class="result-nick-edit">
+          <input id="resultNicknameInput" type="text" maxlength="18" placeholder="修改病历姓名..." />
+          <button id="applyNickBtn" class="btn-mini" type="button">更新姓名</button>
+        </div>
+      </div>
+
+      <!-- 海报本体挂载容器（3x 高清出图目标） -->
+      <div class="poster-stage">
+        <div id="posterMount"></div>
+      </div>
+
+      <!-- 分享与操作区 -->
+      <div class="result-actions">
+        <button id="exportPosterBtn" class="btn-primary-lg" type="button">
+          📸 生成高清病历海报
+        </button>
+
+        <div class="share-link-card">
+          <div class="share-link-head">
+            <span>🔗 懒得扫码？直接复制链接发给好友挂号</span>
+          </div>
+          <div class="share-link-row">
+            <input id="shareUrlInput" type="text" readonly class="share-url-input" aria-label="测试分享链接" />
+            <button id="copyShareLinkBtn" class="btn-copy-inline" type="button">复制链接</button>
+          </div>
+        </div>
+
+        <div class="result-sub-actions">
+          <button id="nativeShareBtn" class="btn-secondary-md" type="button">📤 一键转发好友</button>
+          <button id="retakeQuizBtn" class="btn-secondary-md" type="button">🔄 重新复诊</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 高清海报图片预览层 -->
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title">✨ 高清病历海报已生成</span>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-tip">
+        📱 手机端（微信 / QQ 浏览器）：<strong>长按上方图片</strong>即可保存相册或直接发给好友
+      </div>
+      <div class="modal-img-scroll">
+        <img id="previewPosterImg" alt="生成的病历海报" class="preview-poster-img" />
+      </div>
+      <div class="modal-foot">
+        <button id="downloadPngBtn" class="btn-primary-md" type="button">⬇️ PC 一键下载 PNG</button>
+        <button id="modalCopyLinkBtn" class="btn-secondary-md" type="button">🔗 复制测试链接</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

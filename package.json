@@ -1,0 +1,19 @@
+{
+  "name": "psych-clinic-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "当代人类精神状态 & 内耗诊断书 —— 纯前端 6 维破框雷达图与 3x 高清病历海报测试应用",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
