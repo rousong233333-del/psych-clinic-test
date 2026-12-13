@@ -30,8 +30,9 @@ function normalizeQuiz(quiz) {
     id: String(quiz.id || 'psych-clinic'),
     title: String(quiz.title || '当代人类精神状态 & 内耗诊断书'),
     subtitle: String(quiz.subtitle || ''),
-    badge: String(quiz.badge || '赛博门诊'),
-    qrCaption: String(quiz.qrCaption || '扫码挂号，测测你今天精神状态几分美丽'),
+    mode: String(quiz.mode || ''),
+    badge: String(quiz.badge || '赛博门诊 · 21题速刷版'),
+    qrCaption: String(quiz.qrCaption || '长按扫码挂号，领取你的专属精神状态病历单'),
     dimensions,
     questions: Array.isArray(quiz.questions) ? quiz.questions : [],
     results: Array.isArray(quiz.results) ? quiz.results : []

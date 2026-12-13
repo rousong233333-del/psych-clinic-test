@@ -3,7 +3,7 @@
 import './styles/main.css';
 import './styles/poster.css';
 import { buildShareUrl, loadQuiz, resolveNickname } from './engine/loader.js';
-import { evaluateQuiz } from './engine/scoring.js';
+import { evaluateQuiz, isLikert5Question, LIKERT5_LEVELS } from './engine/scoring.js';
 import { renderRadarDataUrl } from './engine/radar.js';
 import { buildPosterHtml } from './engine/poster.js';
 import { downloadDataUrl, generateQrDataUrl, renderPosterToPng } from './engine/exporter.js';
@@ -23,6 +23,14 @@ const state = {
 
 let toastTimer = null;
 let copyBtnTimer = null;
+let autoAdvanceTimer = null;
+
+function clearAutoAdvance() {
+  if (autoAdvanceTimer) {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
+  }
+}
 
 function showToast(msg, duration = 2400) {
   const el = $('toast');
@@ -55,7 +63,9 @@ async function bootstrap() {
     $('navBrandTitle').textContent = quiz.title;
     $('coverTitle').textContent = quiz.title;
     if (quiz.subtitle) $('coverSubtitle').textContent = quiz.subtitle;
-    $('coverCountPill').textContent = `${quiz.questions.length} 道问诊题`;
+    $('coverCountPill').textContent = quiz.mode === 'likert5'
+      ? `${quiz.questions.length} 句五档速刷`
+      : `${quiz.questions.length} 道问诊题`;
     $('quizThemeBadge').textContent = quiz.badge;
     $('quizActiveTitle').textContent = quiz.title;
     setView('cover');
@@ -65,6 +75,7 @@ async function bootstrap() {
 }
 
 function startQuiz() {
+  clearAutoAdvance();
   if (!state.quiz || !state.quiz.questions.length) {
     showToast('题库尚未就绪，请刷新重试');
     return;
@@ -78,40 +89,98 @@ function startQuiz() {
 }
 
 function renderCurrentQuestion() {
+  clearAutoAdvance();
   const quiz = state.quiz;
   const total = quiz.questions.length;
   const idx = state.currentIndex;
   const q = quiz.questions[idx];
+  const likertMode = isLikert5Question(quiz, q);
 
   $('quizProgressText').textContent = `${idx + 1} / ${total}`;
   $('quizProgressFill').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
   $('questionIndexLabel').textContent = `Q${idx + 1} / ${total}`;
   $('questionText').textContent = q.text || q.question || '';
 
+  const cardEl = $('questionText').closest('.question-card');
+  if (cardEl) cardEl.classList.toggle('likert-mode', likertMode);
+
   const optsWrap = $('optionsList');
   optsWrap.innerHTML = '';
-  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  optsWrap.className = likertMode ? 'options-list likert5-wrap' : 'options-list';
 
-  (q.options || []).forEach((opt, optIdx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    const isSelected = state.answers[idx] === opt;
-    btn.className = `option-btn ${isSelected ? 'selected' : ''}`;
-    btn.innerHTML = `
-      <span class="opt-letter">${letters[optIdx] || optIdx + 1}</span>
-      <span>${escapeHtml(opt.label || opt.text || '')}</span>
-    `;
-    btn.addEventListener('click', () => {
-      state.answers[idx] = opt;
-      if (idx + 1 < total) {
-        state.currentIndex += 1;
-        renderCurrentQuestion();
-      } else {
-        finishQuiz();
-      }
+  if (likertMode) {
+    const saved = state.answers[idx];
+    const savedChoice = typeof saved === 'string' ? saved : saved?.choice || '';
+
+    const row = document.createElement('div');
+    row.className = 'likert5-row';
+    row.setAttribute('role', 'radiogroup');
+    row.setAttribute('aria-label', '五档符合程度选择');
+
+    LIKERT5_LEVELS.forEach((level) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSelected = savedChoice === level.key;
+      btn.className = `likert5-item tone-${level.tone} size-${level.size}${isSelected ? ' selected' : ''}`;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(isSelected));
+      btn.innerHTML = `
+        <span class="likert5-dot" aria-hidden="true"></span>
+        <span class="likert5-label">${escapeHtml(level.label)}</span>
+      `;
+      btn.addEventListener('click', () => {
+        clearAutoAdvance();
+        state.answers[idx] = { type: 'likert5', choice: level.key };
+
+        row.querySelectorAll('.likert5-item').forEach((item) => {
+          item.classList.remove('selected', 'just-picked');
+          item.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('selected', 'just-picked');
+        btn.setAttribute('aria-checked', 'true');
+
+        autoAdvanceTimer = setTimeout(() => {
+          autoAdvanceTimer = null;
+          if (idx + 1 < total) {
+            state.currentIndex += 1;
+            renderCurrentQuestion();
+          } else {
+            finishQuiz();
+          }
+        }, 220);
+      });
+      row.appendChild(btn);
     });
-    optsWrap.appendChild(btn);
-  });
+
+    const tip = document.createElement('div');
+    tip.className = 'likert5-hint';
+    tip.textContent = '凭第一直觉单手点选，自动切入下一题';
+
+    optsWrap.appendChild(row);
+    optsWrap.appendChild(tip);
+  } else {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    (q.options || []).forEach((opt, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isSelected = state.answers[idx] === opt;
+      btn.className = `option-btn ${isSelected ? 'selected' : ''}`;
+      btn.innerHTML = `
+        <span class="opt-letter">${letters[optIdx] || optIdx + 1}</span>
+        <span>${escapeHtml(opt.label || opt.text || '')}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.answers[idx] = opt;
+        if (idx + 1 < total) {
+          state.currentIndex += 1;
+          renderCurrentQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+      optsWrap.appendChild(btn);
+    });
+  }
 
   $('prevQuestionBtn').disabled = idx === 0;
 }
@@ -237,9 +306,13 @@ function bindEvents() {
   $('quizNicknameInput').addEventListener('input', (e) => syncNicknameInputs(e.target.value));
 
   $('startQuizBtn').addEventListener('click', startQuiz);
-  $('backCoverBtn').addEventListener('click', () => setView('cover'));
+  $('backCoverBtn').addEventListener('click', () => {
+    clearAutoAdvance();
+    setView('cover');
+  });
 
   $('prevQuestionBtn').addEventListener('click', () => {
+    clearAutoAdvance();
     if (state.currentIndex > 0) {
       state.currentIndex -= 1;
       renderCurrentQuestion();
