@@ -1,11 +1,11 @@
 // 通用多模型计分与结果匹配引擎（支持传统 options 选项与 likert5 五档量表，支持破框未钳位高分判定）
 
 export const LIKERT5_LEVELS = [
-  { key: 'strongly_agree', label: '完全符合', size: 'lg', tone: 'agree-strong' },
-  { key: 'agree', label: '比较符合', size: 'md', tone: 'agree-mild' },
-  { key: 'neutral', label: '中立', size: 'sm', tone: 'neutral' },
+  { key: 'strongly_disagree', label: '完全不符合', size: 'lg', tone: 'disagree-strong' },
   { key: 'disagree', label: '比较不符合', size: 'md', tone: 'disagree-mild' },
-  { key: 'strongly_disagree', label: '完全不符合', size: 'lg', tone: 'disagree-strong' }
+  { key: 'neutral', label: '中立', size: 'sm', tone: 'neutral' },
+  { key: 'agree', label: '比较符合', size: 'md', tone: 'agree-mild' },
+  { key: 'strongly_agree', label: '完全符合', size: 'lg', tone: 'agree-strong' }
 ];
 
 /**
